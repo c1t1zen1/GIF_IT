@@ -1,5 +1,10 @@
 # GIF IT - Create GIF & MP4 animations from a folder of images
 
+[![CI](https://github.com/c1t1zen1/GIF_IT/actions/workflows/ci.yml/badge.svg)](https://github.com/c1t1zen1/GIF_IT/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/c1t1zen1/GIF_IT?label=release)](https://github.com/c1t1zen1/GIF_IT/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/c1t1zen1/GIF_IT)](LICENSE)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-informational)
+
 **GIF IT v0.6.2 Beta** — Code by C1t1zen with AI assistance
 
 > BETA RELEASE — Always make backups of your images first!
@@ -54,6 +59,9 @@ pyinstaller GIF_IT.spec
 ```
 
 The executable will be in the `dist/` folder.
+
+> [!TIP]
+> No local toolchain? Every push to `main` builds the app on **Windows and macOS** in GitHub Actions. Open the latest [CI run](https://github.com/c1t1zen1/GIF_IT/actions/workflows/ci.yml) and download `GIF_IT-Windows` or `GIF_IT-macOS` from **Artifacts** (kept for 14 days).
 
 ## Usage
 
