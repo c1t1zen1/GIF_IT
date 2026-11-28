@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# PyInstaller spec file for GIF IT v0.6.0
+# PyInstaller spec file for GIF IT v0.6.2
 # Build with: pyinstaller GIF_IT.spec
 
 import os
@@ -24,7 +24,7 @@ app_datas = [
 ]
 
 a = Analysis(
-    ["GIF_IT_v_beta_060.py"],
+    ["GIF_IT_v_beta_062.py"],
     pathex=[],
     binaries=[],
     datas=app_datas + ctk_datas + tkdnd_datas,
@@ -32,21 +32,12 @@ a = Analysis(
         "customtkinter",
         "tkinterdnd2",
         "PIL",
-<<<<<<< HEAD
-=======
-        "imageio",
-        "imageio_ffmpeg",
->>>>>>> 5604c83d56ab0d53eaf5002c383867275b8176d5
         "numpy",
     ],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-<<<<<<< HEAD
     excludes=["imageio_ffmpeg", "imageio_ffmpeg._utils", "imageio"],
-=======
-    excludes=[],
->>>>>>> 5604c83d56ab0d53eaf5002c383867275b8176d5
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,
