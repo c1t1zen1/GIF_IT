@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "PREVIOUS_RELEASES/**", "OLD_CODE/**"]
+  pull_request:
+    paths-ignore: ["**.md", "PREVIOUS_RELEASES/**", "OLD_CODE/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (syntax + undefined names)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          lfs: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m py_compile GIF_IT_v_beta_062.py
+      - run: pipx run ruff check --select E9,F63,F7,F82 --output-format=github GIF_IT_v_beta_062.py
+
+  build:
+    name: Build app (${{ matrix.os }})
+    needs: lint
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - run: pyinstaller --noconfirm GIF_IT.spec
+      - uses: actions/upload-artifact@v7
+        with:
+          name: GIF_IT-${{ runner.os }}
+          path: dist/
+          retention-days: 14
+      - name: Job summary
+        shell: bash
+        run: |
+          echo "### 📦 GIF IT built on ${{ runner.os }}" >> "$GITHUB_STEP_SUMMARY"
+          ls -la dist >> "$GITHUB_STEP_SUMMARY"
