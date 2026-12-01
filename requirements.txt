@@ -1,6 +1,6 @@
-customtkinter>=5.2.0
-Pillow>=10.0.0
-tkinterdnd2>=0.3.0
-imageio[ffmpeg]>=2.31.0
-numpy>=1.24.0
-pyinstaller>=6.0.0
+customtkinter>=6.0.0
+Pillow>=13.0.0
+tkinterdnd2>=0.7.0
+imageio[ffmpeg]>=2.38.2
+numpy>=2.5.5
+pyinstaller>=6.22.3
